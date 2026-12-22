@@ -1,0 +1,235 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Paga Préstamo</title><meta name="claude:search" content="Calculadora de préstamos en español con tasa fija o variable y abonos extraordinarios. Compara reducir plazo o reducir cuota y muestra cuándo conviene abonar.">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Noto+Color+Emoji&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#FDFCF8;--card:#fff;--ink:#2B2A33;--mut:#68646c;--line:#DECDBE;--blue:#5A5B9F;--coral:#C9371C;--green:#007F63;--sun:#F0C05A;box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Figtree,system-ui,sans-serif}
+main{max-width:1060px;margin:auto;padding:18px;display:grid;gap:18px;grid-template-columns:320px 1fr}
+header{grid-column:1/-1;border-bottom:4px solid var(--blue);padding-bottom:8px;display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:8px}
+h1{margin:0;font-size:30px;font-weight:800;color:var(--blue)}h2{font-size:17px;margin:0 0 10px}section{min-width:0;margin-bottom:22px}
+label{display:block;font-size:13px;color:var(--mut);margin-bottom:9px}
+input,select,button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:7px 9px;width:100%}
+select,button{font-family:Figtree,"Noto Color Emoji",sans-serif;cursor:pointer}button{width:auto}button.on{background:var(--blue);color:var(--bg);border-color:var(--blue)}
+.row{display:flex;gap:8px;align-items:end}.row>*{flex:1;min-width:0}.row>button{flex:0 0 auto}.row input{margin-bottom:0}.item{margin-bottom:6px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.c{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--k);border-radius:8px;padding:12px}
+.c b{display:block;font-size:22px;color:var(--k)}.c small,.n{color:var(--mut);font-size:13px}
+.tip{border-left:5px solid var(--sun);background:var(--card);padding:10px 14px}
+.w{overflow:auto;max-height:380px}table{width:100%;border-collapse:collapse;font-size:13px;white-space:nowrap}
+td,th{padding:5px 8px;text-align:right;border-bottom:1px solid var(--line)}th{position:sticky;top:0;background:var(--bg)}
+svg{width:100%;height:auto}
+main{display:block;max-width:520px;padding:14px 14px 90px}
+body::before{content:"";display:block;height:8px;background:linear-gradient(90deg,#5A5B9F 0 75%,#F0C05A 0)}
+header{border:0;margin-bottom:14px}h1{color:#5A5B9F;font-size:25px!important}.loan{border:1px solid var(--line);border-left:6px solid #DECDBE;border-radius:8px;padding:10px;margin-top:10px;background:var(--card)}.loan.act{border-left-color:#F0C05A}.loan progress{width:100%;accent-color:#009473}.loan button{margin:4px 6px 0 0}
+.act2{background:#5A5B9F;color:#fff;border:0;width:100%;margin-bottom:10px;font-weight:600}.key{display:inline-block;width:14px;height:14px;border-radius:4px;margin:0 5px -2px 12px}.paid td{color:var(--green)}
+[data-t="0"] .t0{display:block}[data-t="0"] [data-n="0"]{background:#5A5B9F;color:#fff}
+input,select{font-size:16px;min-height:44px}button{min-height:44px}
+section{display:none}[data-t="1"] .t1,[data-t="2"] .t2,[data-t="3"] .t3,[data-t="4"] .t4{display:block}
+.cards{grid-template-columns:1fr}.c{border-top:0;background:var(--k);color:#fff}.c b{color:#fff;font-size:26px}.c small{color:#fff}
+.w{max-height:60vh}th:first-child,td:first-child{position:sticky;left:0;background:var(--bg);text-align:left}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:#fff;border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
+nav button{flex:1;max-width:130px;margin:auto;border:0;font-size:13px;font-weight:600;padding:6px 2px}
+[data-t="1"] [data-n="1"]{background:#5A5B9F;color:#fff}[data-t="2"] [data-n="2"],[data-t="3"] [data-n="3"],[data-t="4"] [data-n="4"]{background:#5A5B9F;color:#fff}
+
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;background:#5A5B9F;margin:-14px -14px 14px;padding:8px 14px;border-bottom:3px solid #F0C05A;align-items:center;flex-wrap:nowrap}
+body::before{display:none}header svg{width:30px;height:30px;border:1.5px solid #fff;border-radius:9px}h1{color:#fff;font-size:18px!important}header select{min-height:36px;padding:2px 6px}
+section:not(.tip){background:#fff;border:1px solid #e9e3d6;border-radius:16px;padding:14px;margin-bottom:12px}h2{color:#5A5B9F}
+input,select,button{border-radius:10px}input:focus,select:focus{outline:2px solid #5A5B9F}.c,.loan{border-radius:14px}.tip{border-radius:0 14px 14px 0;border-color:#F0C05A}
+nav button{display:grid;justify-items:center;gap:2px;font-size:11px;background:none;color:var(--mut)}nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ring{float:right;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:600;background:radial-gradient(#fff 55%,transparent 57%),conic-gradient(#F0C05A var(--v),#e8e6f2 0)}
+#inst{position:fixed;right:14px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:7;background:#F0C05A;color:#2B2A33;border:0;border-radius:30px;padding:10px 16px;font-weight:600}
+#how{position:fixed;left:14px;right:14px;bottom:calc(140px + env(safe-area-inset-bottom,0px));max-width:420px;margin:auto;z-index:8;background:#fff;border:2px solid #5A5B9F;border-radius:14px;padding:14px}
+
+header{background:#FDFCF8}header svg{border:0}h1{color:#5A5B9F}
+#hs{min-height:38px;padding:6px 8px;border:0;background:#e6e4de;color:#8a878f}#hs.dirty{background:#007F63;color:#fff}#hs svg{width:22px;height:22px;border:0;display:block;fill:currentColor}[data-t="0"] #hs,[data-t="4"] #hs{display:none}
+.it{border-bottom:1px solid var(--line);padding:8px 2px;font-size:13px}.it div{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.it.paid{color:var(--green)}summary{font-weight:600;padding:10px 0;color:#5A5B9F;cursor:pointer}
+#ics{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:10px}#ics button{font-size:22px;padding:4px}#ics button.on{background:#e6e4f4;border:2px solid #5A5B9F}.loan .n{white-space:pre-line}.loan b{font-size:16px}
+
+.plus{width:100%;background:#5A5B9F;color:#fff;border:0;font-size:24px;min-height:40px;line-height:1}
+.t0 .loan{padding:8px 10px;margin-top:8px}.acts{display:flex;gap:6px;clear:both}.acts button{flex:1;margin:4px 0 0!important;min-height:36px;font-size:13px;padding:4px}
+#mod{position:fixed;inset:0;z-index:20;background:rgba(43,42,51,.55);display:flex;align-items:center;justify-content:center;padding:16px}#mod[hidden]{display:none}
+.box{background:#FDFCF8;border-top:6px solid #5A5B9F;border-radius:16px;padding:16px;width:100%;max-width:380px}.box .row button{min-height:44px}.box .act2{margin:0}
+details.done summary{color:#007F63;background:#dcf0e9;border-radius:8px;padding-left:8px}
+
+.box .row{justify-content:flex-end}.box .row button{flex:0 0 auto!important;width:auto;min-height:38px;padding:6px 14px;margin:0;font-size:14px}
+.t0 .loan{position:relative}.t0 .ring{margin-right:30px}.loan .x{position:absolute;top:6px;right:6px;width:30px;min-height:30px;margin:0;padding:0;border:0;background:none;color:#C9371C;font-size:19px;font-weight:700}
+.acts .y{background:#F0C05A;border-color:#F0C05A;color:#2B2A33;font-weight:600}.acts .v{background:#007F63;border-color:#007F63;color:#fff;font-weight:600}
+
+#g svg{touch-action:pan-y;cursor:crosshair}#tt{margin-top:8px;border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:13px}#tt div{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
+</style></head><body data-t="1"><main>
+<header><div style="display:flex;gap:10px;align-items:center"><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' width='48' height='48'><rect width='100' height='100' rx='26' fill='#5A5B9F'/><circle cx='50' cy='50' r='38' fill='none' stroke='#fff' stroke-opacity='.22' stroke-width='7'/><path d='M50 12a38 38 0 1 1-38 38' fill='none' stroke='#F0C05A' stroke-width='7' stroke-linecap='round'/><path d='M35 68V32h12a9 9 0 0 1 0 18H35M50 61v7M64 67v1' fill='none' stroke='#fff' stroke-width='8' stroke-linecap='round' stroke-linejoin='round'/></svg><h1>Paga Préstamo</h1></div><button id="hs" hidden aria-label="Guardar cambios" title="Guardar cambios"><svg viewBox="0 0 24 24"><path d="M4 3h13l4 4v14H3V3zm3 2v5h9V5zm5 8a3.5 3.500 0 1 0 .1 0z" fill-rule="evenodd"/></svg></button></header>
+<div>
+<section class="t0"><h2>Mis préstamos</h2><button class="plus" id="add" aria-label="Añadir préstamo">+</button><div class="n" id="msg" role="status"></div><div id="L"></div></section>
+<section class="t1"><h2>Su préstamo</h2><input id="ic" type="hidden" value="0"><label>Nombre del préstamo<input id="N" placeholder="Ej. Casa"></label>
+<div class="row"><label style="flex:0 0 110px">Moneda<select id="cur"></select></label><label>Monto<input id="P" inputmode="decimal" value="75524000"></label></div>
+<div class="row"><label>Plazo<input id="T" type="number" min="1" value="30"></label><label>en<select id="U"><option value="12">años</option><option value="1">meses</option></select></label></div>
+<div class="row"><label>Tasa anual %<input id="R" type="number" step="0.01" value="8"></label><label>Tipo<select id="K"><option value="f">Fija</option><option value="v">Variable</option></select></label></div>
+<div class="row"><label>Primera cuota<input id="F" type="month" value="2027-01"></label><label>Seguros al mes<input id="S" inputmode="decimal" value="0"></label></div>
+<label>Cuotas ya pagadas<input id="Q" type="number" min="0" value="0"></label>
+<div id="vb" hidden><div class="n">Cambios de tasa: desde la cuota n.º, nueva tasa %</div><div id="V"></div><button id="av">Agregar cambio</button></div></section>
+<section class="t2"><h2>Sus abonos</h2>
+<label>Abono extra todos los meses<input id="M" inputmode="decimal" value="0"></label>
+<div class="n">Abonos únicos: cuota n.º y monto</div><div id="A"></div><button id="aa">Agregar abono</button>
+<label style="margin-top:10px">Comisión del banco por abonar %<input id="C" type="number" step="0.1" value="0"></label></section>
+</div>
+<div>
+<section class="t3"><button class="act2" id="png">Descargar Resultados</button><div class="cards" id="cards"></div></section>
+<section class="tip t3" id="tip"></section>
+<section class="t3"><h2>Saldo pendiente</h2><div id="g"></div></section>
+<section class="t3"><h2>¿Cuándo conviene abonar?</h2><label>Monto a probar<input id="X" inputmode="decimal" value="2000000"></label><div class="w"><div id="when"></div></div></section>
+<section class="t4"><h2>Tabla de pagos</h2><button class="act2" id="xl">Descargar Hoja de Cálculo</button><div class="row item"><button id="mp">Reducir plazo</button><button id="mc">Reducir cuota</button><span></span></div><div class="w"><div id="tab"></div></div></section>
+</div></main><nav><button data-n="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg>Guardados</button><button data-n="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>Préstamo</button><button data-n="2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 .1 0M12 8v8M8 12h8"/></svg>Abonos</button><button data-n="3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V5M12 20v-9M19 20v-5"/></svg>Resultados</button><button data-n="4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM4 10h16M10 10v9"/></svg>Tabla</button></nav><div id="mod" hidden role="dialog" aria-modal="true">
+<div class="box" id="mn"><h2>Nuevo préstamo</h2><label>Nombre<input id="nn" placeholder="Ej. Casa"></label><div class="n">Icono</div><div id="ics"></div><p class="n" id="warn"></p><div class="row"><button id="no">Cancelar</button><button class="act2" id="ok">Guardar</button></div></div>
+<div class="box" id="md"><h2>Eliminar préstamo</h2><p id="dt"></p><div class="row"><button id="dn">Cancelar</button><button class="act2" id="dy">Confirmar eliminación</button></div></div></div><button id="inst">⤓ Instalar app</button><div id="how" hidden></div>
+<script>
+{const b=document.getElementById("inst"),w=document.getElementById("how");let ev;
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();ev=e});
+if(matchMedia("(display-mode: standalone)").matches||navigator.standalone)b.hidden=true;
+addEventListener("appinstalled",()=>{b.hidden=true;w.hidden=true});
+b.onclick=async()=>{if(ev){ev.prompt();ev=null;return}w.hidden=!w.hidden;
+w.textContent=self!==top?"Desde esta vista no se puede instalar. Use la versión alojada en su sitio web.":/iphone|ipad/i.test(navigator.userAgent)?"En Safari: toque Compartir y luego «Agregar a inicio».":"En Chrome: abra el menú ⋮ y toque «Instalar aplicación» o «Agregar a pantalla principal».";};
+w.onclick=()=>w.hidden=true}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
+<script>
+const $=i=>document.getElementById(i);
+const CUR="CR₡ US$ MX$ GTQ HNL NIC$ PAB/. DORD$ CU$ HTG CO$ VEBs. EC$ PES/ BOBs BRR$ PY₲ UY$U AR$ CL$ SV$ EU€ GB£ CHCHF JP¥ CN¥ KR₩ IN₹ CAC$ AUA$ NZNZ$ SEkr NOkr HKHK$ SGS$ ZAR AEد.إ IL₪".split(" ").map(s=>[s.slice(0,2),s.slice(2)]);
+const flag=c=>String.fromCodePoint(...[...c].map(x=>127397+x.charCodeAt()));
+CUR.forEach(([c,s],i)=>$("cur").add(new Option(flag(c)+" "+s,i)));
+let mode="plazo",ab=[[12,2e6],[24,2e6],[36,2e6],[48,2e6]],va=[];
+const num=v=>Math.max(0,parseFloat(String(v).replace(/\s/g,"").replace(",","."))||0);
+const amt=v=>num(String(v).replace(/\./g,""));
+const fm=x=>x.toLocaleString("de-DE",{minimumFractionDigits:2,maximumFractionDigits:2});
+const MONEY=["P","S","M","X"],ICONS="🏠 🚗 🌳 💻 🔌 🎓 ✈️ 💳 🏍️ 💼".split(" ");
+const money=x=>CUR[$("cur").value][1]+" "+fm(x);
+const pmt=(b,r,n)=>r?b*r/(1-Math.pow(1+r,-n)):b/n;
+function sim(o,ex,m,base){
+ let b=o.P,r=o.R/1200,pay=pmt(b,r,o.n),rows=[],ti=0,com=0;
+ for(let k=1;k<=o.n&&b>.005;k++){
+  const ch=o.va.filter(v=>v[0]==k).pop();
+  if(ch){r=ch[1]/1200;pay=pmt(b,r,o.n-k+1)}
+  if(m=="plazo"&&base&&base.rows[k-1])pay=base.rows[k-1].pay;
+  const i=b*r,cap=k==o.n?b:Math.min(pay-i,b),e=Math.min(ex(k),b-cap);
+  b-=cap+e;ti+=i;com+=e*o.C/100;
+  rows.push({k,pay,i,cap,e,b});
+  if(m=="cuota"&&e>0&&k<o.n)pay=pmt(b,r,o.n-k);
+ }
+ return{rows,ti,com,n:rows.length}
+}
+const ticks=n=>[...new Set([0,1,2,3,4].map(i=>Math.round(1+i*(n-1)/4)))].map((k,i,a)=>({f:(k-1)/(n-1||1),t:n>60?date(k).slice(-4):date(k),al:!i&&a.length>1?"start":i==a.length-1&&i?"end":"middle"}));
+function date(k){const[y,m]=($("F").value||"2027-01").split("-").map(Number);return new Date(y,m-2+k,1).toLocaleDateString("es-CR",{month:"short",year:"numeric"})}
+const dur=n=>`${Math.floor(n/12)} a ${n%12} m`;
+function list(id,arr){const d=$(id);d.textContent="";arr.forEach((a,j)=>{const w=document.createElement("div");w.className="row item";
+ [0,1].forEach(c=>{const i=document.createElement("input");i.inputMode="decimal";const m=id=="A"&&c;i.value=m?fm(a[c]):a[c];i.oninput=()=>{a[c]=(m?amt:num)(i.value);calc()};if(m)i.onchange=()=>i.value=fm(a[c]);w.append(i)});
+ const x=document.createElement("button");x.textContent="✕";x.ariaLabel="Quitar";x.onclick=()=>{arr.splice(j,1);list(id,arr);calc()};w.append(x);d.append(w)})}
+function calc(){
+ const o={P:amt($("P").value),R:num($("R").value),n:Math.min(600,Math.round(num($("T").value)*$("U").value)),va:$("K").value=="v"?va:[],C:num($("C").value)};
+ $("vb").hidden=$("K").value!="v";
+ if(!o.P||!o.n){last=null;$("cards").textContent="Escriba el monto y el plazo para calcular.";["tip","g","when","tab"].forEach(i=>$(i).textContent="");return}
+ const M=amt($("M").value),ex=k=>M+ab.reduce((s,a)=>s+(a[0]==k?a[1]:0),0),S=amt($("S").value);
+ const base=sim(o,()=>0),pl=sim(o,ex,"plazo",base),cu=sim(o,ex,"cuota");
+ const first=cu.rows.findIndex(x=>x.e>0),nueva=first>=0&&cu.rows[first+1]?cu.rows[first+1].pay:base.rows[0].pay;
+ last={o,S,base,pl,cu,paid:num($("Q").value),cards:[["Sin abonos","#5A5B9F",money(base.rows[0].pay+S),"Termina "+date(base.n),"Intereses "+money(base.ti)],["Reduce plazo","#007F63",dur(pl.n),(base.n-pl.n)+" cuotas menos","Ahorra "+money(base.ti-pl.ti-pl.com)],["Reduce cuota","#C9371C",money(nueva+S),"Nueva cuota","Ahorra "+money(base.ti-cu.ti-cu.com)]]};
+ const card=(t,col,big,s,det)=>`<div class="c" style="--k:var(--${col})"><small>${t}</small><b>${big}</b><small>${s}<br>${det}</small></div>`;
+ const det=s=>`Intereses: ${money(s.ti)}<br>Ahorro neto: ${money(base.ti-s.ti-s.com)}`;
+ $("cards").innerHTML=card("Sin abonos","blue",money(base.rows[0].pay+S),"Cuota inicial, termina "+date(base.n),"Intereses: "+money(base.ti))
+ +card("Abono que reduce plazo","green",dur(pl.n),`${base.n-pl.n} cuotas menos, termina ${date(pl.n)}`,det(pl))
+ +card("Abono que reduce cuota","coral",money(nueva+S),first>=0?"Nueva cuota desde "+date(first+2):"Agregue un abono",det(cu));
+ const dif=cu.ti+cu.com-pl.ti-pl.com;
+ $("tip").innerHTML=(dif>1?`<b>Para pagar menos, pida reducir el plazo:</b> ahorra ${money(dif)} más que reduciendo la cuota.`:"<b>Agregue abonos para comparar las dos opciones.</b>")+" Reduzca la cuota si necesita aliviar el presupuesto mensual. Antes de abonar, conserve un fondo de emergencia, pague primero deudas con tasa más alta y confirme la comisión con su banco.";
+ const X=amt($("X").value),pts=[...new Set([1,12,24,36,60,120,180,240])].filter(k=>k<base.n);
+ last.when=pts.map(k=>{const e=j=>j==k?X:0,a=sim(o,e,"plazo",base),c=sim(o,e,"cuota");return[k,date(k),money(base.ti-a.ti-a.com),base.n-a.n,money(base.ti-c.ti-c.com),c.rows[k]?money(c.rows[k].pay+S):"Pagado"]});
+ $("when").innerHTML=last.when.map(w=>`<div class="it"><b>Cuota ${w[0]} · ${w[1]}</b><div><span>Reducir plazo: ahorra ${w[2]}</span><span>${w[3]} cuotas menos</span></div><div><span>Reducir cuota: ahorra ${w[4]}</span><span>Queda en ${w[5]}</span></div></div>`).join("");
+ const xy=s=>[o.P,...s.rows.map(x=>x.b)].map((v,k)=>(k/base.n*600).toFixed(1)+","+(200-v/o.P*190).toFixed(1)).join(" ");
+ const line=(s,c)=>`<polyline fill="none" stroke="var(--${c})" stroke-width="4" stroke-linejoin="round" points="${xy(s)}"/>`;
+ $("g").innerHTML=`<svg viewBox="0 0 600 224" role="img" aria-label="Saldo en el tiempo"><path d="M0 10H600M0 73H600M0 137H600M0 200H600" stroke="#e9e3d6" fill="none"/><polygon fill="#5A5B9F" opacity=".1" points="0,200 ${xy(base)} 600,200"/>${line(base,"blue")+line(cu,"coral")+line(pl,"green")}<g fill="var(--mut)" font-size="20">${ticks(base.n).map(q=>`<text x="${q.f*600}" y="222" text-anchor="${q.al}">${q.t}</text>`).join("")}</g></svg><div class="n"><i class="key" style="background:var(--blue)"></i>Sin abonos<i class="key" style="background:var(--green)"></i>Reduce plazo<i class="key" style="background:var(--coral)"></i>Reduce cuota</div>`;
+ $("g").insertAdjacentHTML?.("beforeend",'<div id="tt" role="status">Pase el dedo o el mouse por el gráfico para ver cada mes.</div>');
+ const sv=$("g").querySelector?.("svg");if(sv){const show=e=>{const r=sv.getBoundingClientRect(),k=Math.max(1,Math.min(base.n,Math.round((e.clientX-r.left)/r.width*base.n))),X=k/base.n*600;
+ const pts=[[base,"blue","Sin abonos"],[pl,"green","Reduce plazo"],[cu,"coral","Reduce cuota"]].map(([s,c,n])=>{const w=s.rows[k-1],v=w?Math.max(0,w.b):0;return{c,n,w,v,y:200-v/o.P*190}});
+ const ref=pts[mode=="plazo"?1:2];let cr=sv.querySelector(".cr");if(!cr){cr=document.createElementNS("http://www.w3.org/2000/svg","g");cr.setAttribute("class","cr");sv.append(cr)}
+ cr.innerHTML=`<path d="M${X} 0V200M0 ${ref.y}H600" stroke="var(--ink)" stroke-dasharray="5 4" fill="none"/>`+pts.map(q=>`<circle cx="${X}" cy="${q.y}" r="7" fill="var(--${q.c})" stroke="#fff" stroke-width="2"/>`).join("");
+ $("tt").innerHTML=`<b>${date(k)} · cuota n.º ${k}</b>`+pts.map(q=>`<div><span><i class="key" style="background:var(--${q.c});margin-left:0"></i>${q.n}</span><span>${q.w?`Saldo ${money(q.v)} · Cuota ${money(q.w.i+q.w.cap+S)}`:"Ya pagado"}</span></div>`).join("")};
+ sv.onpointerdown=sv.onpointermove=show}
+ $("mp").className=mode=="plazo"?"on":"";$("mc").className=mode=="cuota"?"on":"";
+ const rows=(mode=="plazo"?pl:cu).rows,yr={},y0=+($("F").value||"2027-01").split("-")[0],m0=+($("F").value||"2027-01").split("-")[1];
+ rows.forEach(x=>(yr[y0+Math.floor((m0+x.k-2)/12)]??=[]).push(x));
+ $("tab").innerHTML=Object.entries(yr).map(([y,a],n)=>`<details class="${a.at(-1).k<=last.paid?"done":""}"><summary>Año ${n+1} · ${y} · saldo ${money(Math.max(0,a.at(-1).b))}</summary>`+a.map(x=>`<div class="it${x.k<=last.paid?" paid":""}"><div><span>${x.k<=last.paid?"✓ ":""}${x.k} · ${date(x.k)}</span><b>${money(x.i+x.cap+S)}</b></div><div><span>Interés ${money(x.i)}</span><span>Principal ${money(x.cap)}</span></div>${x.e?`<div><b>Abono ${money(x.e)}</b></div>`:""}<div><span>Saldo</span><span>${money(Math.max(0,x.b))}</span></div></div>`).join("")+"</details>").join("");
+ if(!calc0){persist();mark()}
+}
+const F=["ic","N","Q","P","T","U","R","K","F","S","M","C","X","cur"];
+const snap=()=>JSON.parse(JSON.stringify({f:F.map(i=>[i,$(i).value]),ab,va,mode}));
+let loans=[],act=null,last=null,del=null;
+const DEF=snap();
+function persist(){try{localStorage.pp2=JSON.stringify({loans,act,draft:snap()})}catch(e){$("msg").textContent="Este navegador no permite guardar."}}
+function fill(s){s=JSON.parse(JSON.stringify(s));$("ic").value=0;s.f.forEach(([i,v])=>$(i).value=MONEY.includes(i)?fm(amt(v)):v);({ab,va,mode}=s);list("A",ab);list("V",va)}
+function info(s){const v=Object.fromEntries(s.f),now=snap(),a=act,l=last;fill(s);calc0=true;calc();const r=last,q=num(v.Q);const t=r?{n:r.base.n,q:Math.min(q,r.base.n),txt:`Saldo ${money(q?Math.max(0,r.pl.rows[Math.min(q,r.pl.n)-1].b):r.o.P)}\nCuota ${money(r.base.rows[0].pay+r.S)}\nPagadas ${q} de ${r.pl.n}`}:{n:1,q:0,txt:"Sin datos"};fill(now);calc();calc0=false;return t}
+let calc0=false;
+let ni=0;
+function modal(w){$("mod").hidden=!w;$("mn").hidden=w!="n";$("md").hidden=w!="d"}
+function shelf(){const d=$("L");d.textContent=loans.length?"":"Toque + para añadir su primer préstamo.";
+ loans.forEach(x=>{const t=info(x.s),c=document.createElement("div");c.className="loan"+(x.id==act?" act":"");
+ const b=document.createElement("b");b.textContent=ICONS[x.s.f.find(f=>f[0]=="ic")?.[1]||0]+" "+x.name;const s=document.createElement("div");s.className="n";s.textContent=t.txt;const g=document.createElement("div"),v=Math.round(100*t.q/t.n);g.className="ring";g.style.setProperty("--v",v+"%");g.textContent=v+"%";
+ const r=document.createElement("div");r.className="acts";c.append(g,b,s,r);
+ const btn=(n,f)=>{const e=document.createElement("button");e.textContent=n;e.onclick=f;r.append(e);return e};
+ const edit=n=>{act=x.id;fill(x.s);x.s=snap();calc();shelf();go(n)};
+ btn("Cargar/Editar",()=>edit(1));btn("Abono Extra",()=>edit(2)).className="y";
+ const pc=btn("Pagué una cuota",()=>{const q=x.s.f.find(f=>f[0]=="Q");q[1]=Math.min(t.n,num(q[1])+1);if(act==x.id){$("Q").value=q[1];calc()}persist();shelf();mark()});pc.className="v";
+ const del_=btn("✕",()=>{del=x.id;$("dt").textContent=`¿Está seguro de que desea eliminar «${x.name}»? No se puede deshacer.`;modal("d")});del_.className="x";del_.setAttribute?.("aria-label","Eliminar "+x.name);c.append(del_);d.append(c)})}
+function store(isNew){const name=$("N").value.trim()||"Préstamo "+(loans.length+1);$("N").value=name;let x=!isNew&&loans.find(y=>y.id==act);if(!x){x={id:Date.now()};loans.push(x)}x.name=name;x.s=snap();act=x.id;persist();shelf();mark();$("msg").textContent="Guardado: "+name}
+const key=s=>{const v=Object.fromEntries(s.f);v.ic??="0";return JSON.stringify([F.filter(i=>i!="X").map(i=>MONEY.includes(i)?amt(v[i]):String(v[i])),s.ab,s.va])};
+function mark(){const x=loans.find(y=>y.id==act),b=$("hs");b.hidden=!x;if(x){const d=key(x.s)!=key(snap());b.className=d?"dirty":"";b.disabled=!d}}
+function picks(){const d=$("ics");d.textContent="";ICONS.forEach((t,i)=>{const b=document.createElement("button");b.textContent=t;b.className=ni==i?"on":"";b.onclick=()=>{ni=i;picks()};d.append(b)})}
+function add(){const x=loans.find(y=>y.id==act);ni=0;$("nn").value="";$("warn").textContent=x&&key(x.s)!=key(snap())?"Los cambios sin guardar del préstamo cargado se descartarán.":"";picks();modal("n")}
+function create(){const name=$("nn").value.trim()||"Préstamo "+(loans.length+1);
+ if(act||key(snap())==key(DEF)){fill(DEF);ab.length=0;list("A",ab);$("P").value=""}
+ act=null;$("N").value=name;$("ic").value=ni;calc();store(true);modal()}
+function go(n){document.body.dataset.t=n;if(n==0)shelf();scrollTo(0,0)}
+let dl=null;window.claude?.use?.("downloads").then(x=>dl=x);
+async function save(filename,data){try{if(dl)await dl.save({filename,data});else{const a=document.createElement("a");a.href=URL.createObjectURL(data);a.download=filename;a.click()}}catch(e){alertMsg("No se guardó el archivo.")}}
+const alertMsg=t=>{$("tip").textContent=t};
+const fname=e=>"paga-prestamo-"+($("N").value.trim().replace(/[^\p{L}\p{N}]+/gu,"-")||"resumen")+e;
+async function png(){if(!last)return;const L=last,{o,S,base,pl,cu}=L,c=document.createElement("canvas");c.width=c.height=2000;const g=c.getContext("2d");
+ const box=(x,y,w,hh,col)=>{g.fillStyle=col;g.fillRect(x,y,w,hh)},tx=(s,x,y,sz=30,col="#2B2A33",w=400,max=1860,al="left")=>{g.textAlign=al;g.fillStyle=col;g.font=`${w} ${sz}px Figtree,sans-serif`;g.fillText(s,x,y,max)};
+ await document.fonts.ready;box(0,0,2000,2000,"#FDFCF8");box(0,0,2000,20,"#5A5B9F");box(1500,0,500,20,"#F0C05A");
+ const im=new Image();im.src="data:image/svg+xml,"+encodeURIComponent(document.querySelector("header svg:not([viewBox='0 0 24 24'])").outerHTML);await im.decode();g.drawImage(im,70,60,120,120);
+ tx("Paga Préstamo",215,120,62,"#5A5B9F",800);tx($("N").value||"Mi préstamo",215,170,36,"#68646c");
+ const q=Math.min(L.paid,pl.n),M=amt($("M").value);
+ [["Monto",money(o.P)],["Tasa anual",o.R+"% "+($("K").value=="v"?"variable":"fija")],["Plazo",o.n+" meses"],["Primera cuota",date(1)],["Seguros al mes",money(S)],["Abono mensual",money(M)],["Abonos únicos",ab.length+" por "+money(ab.reduce((s,a)=>s+a[1],0))],["Comisión por abono",o.C+"%"],["Cuotas pagadas",q+" de "+pl.n],["Saldo actual",money(q?Math.max(0,pl.rows[q-1].b):o.P)]].forEach(([n,v],i)=>{const x=70+(i%5)*376,y=240+Math.floor(i/5)*100;tx(n,x,y,24,"#68646c",400,360);tx(v,x,y+40,32,"#2B2A33",600,360)});
+ box(70,420,1860,70,"#5A5B9F");const cx=[90,1030,1470,1910],row=(a,y,col="#2B2A33",w=400)=>a.forEach((s,i)=>tx(s,cx[i],y,30,col,i?600:w,420,i?"right":"left"));
+ row(["Comparación","Sin abonos","Reduce plazo","Reduce cuota"],466,"#fff",600);
+ const all=s=>s.rows.reduce((t,x)=>t+x.i+x.cap+x.e+S,s.com),after=cu.rows.findIndex(x=>x.e>0),nc=after>=0&&cu.rows[after+1]?cu.rows[after+1].pay:base.rows[0].pay,R=[base,pl,cu];
+ [["Cuota mensual",money(base.rows[0].pay+S),money(base.rows[0].pay+S),money(nc+S)],["Plazo (meses)",...R.map(s=>String(s.n))],["Última cuota",...R.map(s=>date(s.n))],["Total intereses",...R.map(s=>money(s.ti))],["Total a pagar",...R.map(s=>money(all(s)))],["Ahorro neto",...R.map(s=>money(base.ti-s.ti-s.com))]].forEach((a,i)=>{if(i%2)box(70,490+i*60,1860,60,"#f2efe8");row(a,530+i*60)});
+ tx("Saldo pendiente",70,920,38,"#5A5B9F",800);
+ R.forEach((s,i)=>{const col=["#5A5B9F","#007F63","#C9371C"][i];g.strokeStyle=col;g.lineWidth=6;g.beginPath();g.moveTo(70,950);s.rows.forEach(r=>g.lineTo(70+r.k/base.n*1860,1300-r.b/o.P*350));g.stroke();box(900+i*350,895,28,28,col);tx(["Sin abonos","Reduce plazo","Reduce cuota"][i],938+i*350,920,28)});
+ box(70,1300,1860,2,"#DECDBE");ticks(base.n).forEach(q=>{const x=70+q.f*1860;box(x-1,1300,2,10,"#68646c");tx(q.t,x,1340,26,"#68646c",400,300,q.al=="end"?"right":q.al=="start"?"left":"center")});
+ tx("¿Cuándo conviene abonar "+money(amt($("X").value))+"?",70,1410,38,"#5A5B9F",800);
+ const wx=[90,760,1010,1470,1910],wr=(a,y,w)=>a.forEach((s,i)=>tx(String(s),wx[i],y,27,"#2B2A33",w,[430,240,200,420,390][i],i?"right":"left"));
+ box(70,1435,1860,55,"#DECDBE");wr(["Cuota","Ahorro plazo","Cuotas menos","Ahorro cuota","Nueva cuota"],1472,600);
+ L.when.slice(0,8).forEach((a,i)=>wr([a[0]+" · "+a[1],...a.slice(2)],1535+i*48,400));
+ tx("Reducir el plazo suele ahorrar más; reducir la cuota alivia el mes. Cifras estimadas.",70,1960,28,"#68646c");
+ c.toBlob(b=>save(fname(".png"),b))}
+async function xls(){if(!last)return;if(!window.ExcelJS)return alertMsg("No se pudo cargar el exportador. Revise su conexión.");
+ const L=last,w=new ExcelJS.Workbook(),s=w.addWorksheet("Tabla de pagos"),sym=CUR[$("cur").value][1].replace(/"/g,""),fmt=`"${sym}" #,##0.00`;
+ const paint=(r,bg,fg="FF2B2A33",b=false)=>r.eachCell({includeEmpty:true},c=>{c.fill={type:"pattern",pattern:"solid",fgColor:{argb:bg}};c.font={color:{argb:fg},bold:b};c.border={bottom:{style:"thin",color:{argb:"FFDECDBE"}}}});
+ const t=s.addRow(["","Paga Préstamo",$("N").value||"Mi préstamo"]);t.height=36;t.font={bold:true,size:16,color:{argb:"FF5A5B9F"}};t.alignment={vertical:"middle"};
+ const im=new Image(),cv=document.createElement("canvas");cv.width=cv.height=96;im.src="data:image/svg+xml,"+encodeURIComponent(document.querySelector("header svg:not([viewBox='0 0 24 24'])").outerHTML);await im.decode();cv.getContext("2d").drawImage(im,0,0,96,96);
+ s.addImage(w.addImage({base64:cv.toDataURL("image/png"),extension:"png"}),{tl:{col:.1,row:.1},ext:{width:40,height:40}});s.addRow(["Monto",L.o.P]).getCell(2).numFmt=fmt;s.addRow(["Tasa anual %",L.o.R]);s.addRow(["Opción",mode=="plazo"?"Reducir plazo":"Reducir cuota"]);s.addRow([]);
+ const head=s.addRow(["N.º","Fecha","Cuota","Interés","Principal","Abono","Saldo","Estado"]);paint(head,"FF5A5B9F","FFFFFFFF",true);
+ (mode=="plazo"?L.pl:L.cu).rows.forEach((x,i)=>{const paid=x.k<=L.paid,r=s.addRow([x.k,date(x.k),x.i+x.cap+L.S,x.i,x.cap,x.e,Math.max(0,x.b),paid?"Pagada":"Pendiente"]);[3,4,5,6,7].forEach(j=>r.getCell(j).numFmt=fmt);paint(r,paid?"FFD5EDE4":x.e?"FFFBE8BC":i%2?"FFF5F0EA":"FFFFFFFF")});
+ s.columns.forEach(col=>{let m=8;col.eachCell(c=>m=Math.max(m,typeof c.value=="number"&&c.numFmt?c.value.toLocaleString("en",{minimumFractionDigits:2,maximumFractionDigits:2}).length+sym.length+2:String(c.value??"").length));col.width=m+3});
+ s.views=[{state:"frozen",ySplit:6}];save(fname(".xlsx"),new Blob([await w.xlsx.writeBuffer()],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}))}
+document.querySelectorAll("input,select").forEach(e=>{if(!e.closest("#A,#V"))e.addEventListener("input",calc)});
+$("aa").onclick=()=>{ab.push([12,0]);list("A",ab);calc()};
+$("av").onclick=()=>{va.push([13,num($("R").value)]);list("V",va);calc()};
+
+$("mp").onclick=()=>{mode="plazo";calc()};$("mc").onclick=()=>{mode="cuota";calc()};
+calc0=true;list("A",ab);list("V",va);
+try{const d=JSON.parse(localStorage.pp2||"null");if(d){loans=d.loans;act=d.act;fill(d.draft)}else if(localStorage.pp){const o=JSON.parse(localStorage.pp);fill({...o,f:o.f})}}catch(e){}
+calc0=false;MONEY.forEach(i=>{$(i).value=fm(amt($(i).value));$(i).onchange=()=>{$(i).value=fm(amt($(i).value));mark()}});
+calc();picks();shelf();go(loans.length?0:1);
+$("hs").onclick=()=>store();
+$("add").onclick=add;$("ok").onclick=create;$("no").onclick=$("dn").onclick=()=>modal();
+$("dy").onclick=()=>{loans=loans.filter(y=>y.id!=del);if(act==del)act=null;del=null;persist();shelf();mark();modal()};
+$("png").onclick=png;$("xl").onclick=xls;
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>go(b.dataset.n));
+</script></body></html>
