@@ -167,7 +167,7 @@ const EX=snap();
 const DEF={f:EX.f.map(([i,v])=>[i,["N","P","T","R"].includes(i)?"":v]),ab:[],va:[],mode:"plazo"};
 function persist(){try{localStorage.pp2=JSON.stringify({loans,act,draft:snap()})}catch(e){$("msg").textContent="Este navegador no permite guardar."}}
 function fill(s){s=JSON.parse(JSON.stringify(s));$("ic").value=0;s.f.forEach(([i,v])=>$(i).value=MONEY.includes(i)&&v!==""?fm(amt(v)):v);({ab,va,mode}=s);list("A",ab);list("V",va)}
-function info(s){const v=Object.fromEntries(s.f),now=snap(),a=act,l=last;fill(s);calc0=true;calc();const r=last,q=num(v.Q);const t=r?{n:r.base.n,q:Math.min(q,r.base.n),txt:`Saldo ${money(q?Math.max(0,r.pl.rows[Math.min(q,r.pl.n)-1].b):r.o.P)}\nCuota ${money(r.base.rows[0].pay+r.S)}\nPagadas ${q} de ${r.pl.n}`}:{n:1,q:0,txt:"Sin datos"};fill(now);calc();calc0=false;return t}
+function info(s){const v=Object.fromEntries(s.f),now=snap();fill(s);calc0=true;calc();const r=last,q=num(v.Q);let t={n:1,q:0,txt:"Sin datos"};if(r){const usePl=s.mode!="cuota",sim=usePl?r.pl:r.cu,tot=sim.n,paid=Math.min(q,tot),saldo=paid?Math.max(0,sim.rows[paid-1].b):r.o.P;let cuota=r.base.rows[0].pay;if(paid<tot){const next=sim.rows[paid];cuota=next?next.pay:cuota}else if(tot){const lastR=sim.rows[tot-1];cuota=lastR?lastR.pay:cuota}t={n:tot,q:paid,txt:`Saldo ${money(saldo)}\nCuota ${money(cuota+r.S)}\nPagadas ${paid} de ${tot}`}}fill(now);calc();calc0=false;return t}
 let calc0=false;
 let ni=0;
 function modal(w){$("mod").hidden=!w;$("mn").hidden=w!="n";$("md").hidden=w!="d"}
